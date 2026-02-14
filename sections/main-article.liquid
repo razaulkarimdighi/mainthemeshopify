@@ -1,0 +1,157 @@
+<div class="blog-detail">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="blog-sidebar-main">
+                    <div class="list-blog">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="blog-detail-main">
+                                    <div class="blog-detail-main-heading">
+                                        {% if article.tags.size > 0 %}
+                                        <ul class="tags-lists justify-content-center">
+                                            {% for tag in article.tags %}
+                                            <li>
+                                                <a href="{{ '/blogs/news/tagged/' |  append: tag | handleize }}" class="tags-item">{{ tag }}</a>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                        {% endif %}
+                                        <div class="title">{{ article.title }}</div>
+                                        <div class="meta">by <span>{{ article.author }}</span> on <span>{{ article.created_at | time_tag: '%B %d, %Y', datetime: '%Y-%m-%d'}}</span></div>
+                                        <div class="image">
+                                            {% if article.image %}
+                                            {{ article.image | image_url: width: 1000, height: 600 | image_tag: sizes: '500,600,700,800,900,1000', alt: article.title, class: 'lazyload' }}
+                                            {% else %}
+                                                {{ 'image' | placeholder_svg_tag }}
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="desc">
+                                        {{ article.content }}
+                                    </div>
+                                    <div class="bot d-flex justify-content-between flex-wrap align-items-center">
+                                        {% if article.tags.size > 0 %}
+                                        <ul class="tags-lists">
+                                            {% for tag in article.tags %}
+                                            <li>
+                                                <a href="{{ '/blogs/news/tagged/' |  append: tag | handleize }}" class="tags-item">{{ tag }}</a>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                        {% endif %}
+                                        <div class="sharable-link">
+                                            <a href="#share_social-{{ section.id }}" data-bs-toggle="modal" class="d-flex align-items-center gap-10 tf-product-extra-icon">
+                                                <div class="icon">
+                                                    <i class="icon-share"></i>
+                                                </div>
+                                                <div class="text fw-6">Share</div>
+                                            </a>
+                                            {% render 'share-modal', id: section.id, title: 'Share' %}
+                                        </div>
+                                    </div>
+                                    <div class="tf-article-navigation">
+                                        {% if blog.previous_article.handle %}
+                                        <div class="item position-relative d-flex w-100 prev">
+                                            <a href="{{ blog.previous_article.url }}" class="icon">
+                                                <i class="icon-arrow-left"></i>
+                                            </a>
+                                            <div class="inner">
+                                                <a href="{{ blog.previous_article.url }}">PREVIOUS</a>
+                                                <h6>
+                                                    <a href="{{ blog.previous_article.url }}">{{ blog.previous_article.title }}</a>
+                                                </h6>
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                        {% if blog.next_article.handle %}
+                                        <div class="item position-relative d-flex w-100 justify-content-end next">
+                                            <div class="inner text-end">
+                                                <a href="{{ blog.next_article.url }}">NEXT</a>
+                                                <h6>
+                                                    <a href="{{ blog.next_article.url }}">{{ blog.next_article.title }}</a>
+                                                </h6>
+                                            </div>
+                                            <a href="{{ blog.next_article.url }}" class="icon">
+                                                <i class="icon-arrow-right"></i>
+                                            </a>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tf-section-sidebar wrap-sidebar-mobile">                        
+                        <div class="sidebar-item sidebar-post">
+                            <div class="sidebar-title">Recent Post</div>
+                            <div class="sidebar-content">
+                                <ul>
+                                    {% for recent_article in blog.articles, limit: 6 %}
+                                    {% unless recent_article.id == article.id %}
+                                    <li>
+                                        <div class="blog-article-item style-sidebar">
+                                            <div class="article-thumb">
+                                                <a href="{{ recent_article.url }}">
+                                                    {% if recent_article.image %}
+                                                        {{ recent_article.image |  image_url: width: 200, height: 200 |  image_tag: alt: recent_article.title }}
+                                                    {% else %}
+                                                    {{ 'image' |  placeholder_svg_tag }}
+                                                    {% endif %}
+                                                </a>
+                                            </div>
+                                            <div class="article-content">
+                                                <div class="article-label">
+                                                    {% for tag in recent_article.tags %}
+                                                        <a href="{{ '/blogs/news/tagged/' |  append: tag | handleize }}" class="tf-btn btn-sm radius-3 btn-fill animate-hover-btn">{{ tag }}</a>
+                                                    {% endfor %}
+                                                </div>
+                                                <div class="article-title">
+                                                    <a href="{{ recent_article.url }}" class="">{{ recent_article.title }}</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    {% endunless %}
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="sidebar-item sidebar-tags">
+                            <div class="sidebar-title">Blog tags</div>
+                            <div class="sidebar-content">
+                                <ul class="tags-lists">
+                                    {% for tag in blog.all_tags %}
+                                    <li>
+                                        <a href="{{ '/blogs/news/tagged/' |  append: tag | handleize }}" class="tags-item">{{ tag }}</a>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="btn-sidebar-mobile">
+    <button data-bs-toggle="offcanvas" data-bs-target="#sidebarmobile" aria-controls="offcanvasRight"><i
+            class="icon-open"></i></button>
+</div>
+<!-- /blog-detail -->
+ <!-- sidebarmobile -->
+    <div class="offcanvas offcanvas-end canvas-sidebar canvas-sidebar-blog" id="sidebarmobile">
+        <div class="canvas-wrapper">
+            <div class="canvas-header">
+                <span class="title">SIDEBAR</span>
+                <span class="icon-close icon-close-popup" data-bs-dismiss="offcanvas" aria-label="Close"></span>
+            </div>
+            <div class="mb-canvas-content canvas-body">
+                <div class="sidebar-mobile-append tf-section-sidebar">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /sidebarmobile -->

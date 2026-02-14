@@ -1,0 +1,106 @@
+<section class="page-404-wrap">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                {% for block in section.blocks %}
+                    {% case block.type %}
+                      {% when 'image' %}
+                        <div class="image">
+                            {% if block.settings.image %}
+                            {{ block.settings.image | image_url: width: 500, height: 300 | image_tag: alt: '404 page' }}
+                            {% else %}
+                            {{ 'image' |  placeholder_svg_tag }}
+                            {% endif %}
+                        </div>
+                      {% when 'title' %}
+                        <div class="title">
+                            {{ block.settings.title }}
+                        </div>
+                    {% when 'text' %}
+                        {{ block.settings.text }}
+                    {% when 'button' %}
+                    <a href="{{ block.settings.btn_url | default: '#' }}"
+                        class="tf-btn btn-sm radius-3 btn-fill btn-icon animate-hover-btn">{{ block.settings.btn_label | default: 'Shop Now' }}</a>                        
+                    {% endcase %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+    {
+        "name": "404 page",
+        "settings": [],
+        "blocks": [
+            {
+                "name": "Image",
+                "type": "image",
+                "settings": [
+                    {
+                        "type": "image_picker",
+                        "id": "image",
+                        "label": "Image"
+                    }
+                ]
+            },
+            {
+                "name": "Title",
+                "type": "title",
+                "settings": [
+                    {
+                        "type": "inline_richtext",
+                        "id": "title",
+                        "label": "Title",
+                        "default": "Oops...That link is broken."
+                    }
+                ]
+            },
+            {
+                "name": "Text",
+                "type": "text",
+                "settings": [
+                    {
+                        "type": "richtext",
+                        "id": "text",
+                        "label": "Text",
+                        "default": "<p>Sorry for the inconvenience. Go to our homepage to check out our latest collections.</p>"
+                    }
+                ]
+            },
+            {
+                "name": "Button",
+                "type": "button",
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "btn_label",
+                        "label": "Label",
+                        "default": "Shop Now"
+                    },
+                    {
+                        "type": "url",
+                        "id": "btn_url",
+                        "label": "Url"
+                    }
+                ]
+            }
+        ],
+        "presets": [
+            {
+                "name": "404 Page",
+                "blocks": [
+                    {
+                        "type": "title"
+                    },
+                    {
+                        "type": "text"
+                    },
+                    {
+                        "type": "button"
+                    }
+                ]
+            }
+        ]
+    }
+{% endschema %}

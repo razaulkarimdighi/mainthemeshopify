@@ -1,0 +1,101 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Header group",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "FREE SHIPPING AND RETURNS"
+          }
+        },
+        "announcement-bar-1": {
+          "type": "announcement",
+          "settings": {
+            "text": "NEW SEASON, NEW STYLES: FASHION SALE YOU CAN'T MISS"
+          }
+        },
+        "announcement-bar-2": {
+          "type": "announcement",
+          "settings": {
+            "text": "LIMITED TIME OFFER: FASHION SALE YOU CAN'T RESIST"
+          }
+        },
+        "announcement-bar-3": {
+          "type": "announcement",
+          "settings": {
+            "text": "FREE SHIPPING AND RETURNS"
+          }
+        },
+        "announcement-bar-4": {
+          "type": "announcement",
+          "settings": {
+            "text": "NEW SEASON, NEW STYLES: FASHION SALE YOU CAN'T MISS"
+          }
+        },
+        "announcement-bar-5": {
+          "type": "announcement",
+          "settings": {
+            "text": "LIMITED TIME OFFER: FASHION SALE YOU CAN'T RESIST"
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-0",
+        "announcement-bar-1",
+        "announcement-bar-2",
+        "announcement-bar-3",
+        "announcement-bar-4",
+        "announcement-bar-5"
+      ],
+      "settings": {
+        "speed": 1
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "submenu": {
+          "type": "submenu",
+          "settings": {
+            "submenu": "submenu",
+            "enable_megamenu": true,
+            "enable_collections": true,
+            "selected_items": "Shop",
+            "collection_1": "gear-accessories",
+            "collection_2": "snowboards"
+          }
+        }
+      },
+      "block_order": [
+        "submenu"
+      ],
+      "settings": {
+        "show_logo": true,
+        "menu": "main-menu"
+      }
+    },
+    "mobile-menu": {
+      "type": "mobile-menu",
+      "settings": {
+        "mobile_menu": "main-menu"
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header",
+    "mobile-menu"
+  ]
+}

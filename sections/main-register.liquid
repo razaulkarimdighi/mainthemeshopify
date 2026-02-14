@@ -1,0 +1,87 @@
+<div class="flat-spacing-10">
+    <div class="container">
+        <div class="login-wrapper form-sign-in d-flex justify-content-center">
+            <div class="w-50">
+                <div class="heading-title">
+                    <h2>Register</h2>
+                </div>
+                <div class="tf-login-form">
+                    {% form 'create_customer', id: 'register-form', class: 'has-ajax-submit' %}
+                    {% if form.errors %}
+                        <div class="form-error-message">
+                            {{ form.errors | default_errors }}
+                        </div>
+                    {% endif %}
+                    <div class="tf-field style-1">
+                        <input
+                        class="tf-field-input tf-input"
+                        id="customer_reg_first_name"
+                        placeholder=" "
+                        type="text"
+                        name="customer[first_name]"
+                        >
+                        <label class="tf-field-label" for="customer_reg_first_name">First name</label>
+                    </div>
+                    <div class="tf-field style-1">
+                        <input
+                        class="tf-field-input tf-input"
+                        id="customer_reg_last_name"
+                        placeholder=" "
+                        type="text"
+                        name="customer[last_name]"
+                        >
+                        <label class="tf-field-label" for="customer_reg_last_name">Last name</label>
+                    </div>
+                    <div class="tf-field style-1">
+                        <input
+                        class="tf-field-input tf-input"
+                        id="customer_reg_email"
+                        placeholder=" "
+                        type="email"
+                        name="customer[email]"
+                        required
+                        >
+                        <label class="tf-field-label" for="customer_reg_email">Email *</label>
+                    </div>
+                    <div class="tf-field style-1">
+                        <input
+                        class="tf-field-input tf-input"
+                        id="customer_reg_password"
+                        placeholder=" "
+                        type="password"
+                        name="customer[password]"
+                        required
+                        >
+                        <label class="tf-field-label" for="customer_reg_password">Password *</label>
+                    </div>
+                    <div class="bottom">
+                        <div class="w-100">
+                        <button type="submit" class="tf-btn btn-fill animate-hover-btn radius-3 w-100 justify-content-center">
+                            <span>Register in</span>
+                        </button>
+                        </div>
+                        <div class="w-100">
+                        <a href="{{ routes.account_login_url }}" class="btn-link fw-6 w-100 link">
+                            Already have an account? Log in here
+                            <i class="icon icon-arrow1-top-left"></i>
+                        </a>
+                        </div>
+                    </div>
+                    {% endform %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+{
+    "name": "Customer Resister",
+    "settings": [],
+    "presets": [
+        {
+            "name": "Customer Register"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,158 @@
+<div class="offcanvas offcanvas-start canvas-filter" id="filterShop">
+  <div class="canvas-wrapper">
+    <header class="canvas-header">
+      <div class="filter-icon">
+        <span class="icon icon-filter"></span>
+        <span>Filter</span>
+      </div>
+      <span class="icon-close icon-close-popup" data-bs-dismiss="offcanvas" aria-label="Close"></span>
+    </header>
+    <div class="canvas-body">
+      <div class="widget-facet wd-categories">
+        <div
+          class="facet-title"
+          data-bs-target="#categories"
+          data-bs-toggle="collapse"
+          aria-expanded="true"
+          aria-controls="categories"
+        >
+          <span>Product categories</span>
+          <span class="icon icon-arrow-up"></span>
+        </div>
+        <div id="categories" class="collapse show">
+          <ul class="list-categoris current-scrollbar mb_36">
+            {% for category in collections %}
+              <li class="cate-item {% if collection.handle == category.handle %}current{% endif %}">
+                <a href="{{ category.url }}"
+                  ><span>{{ category.title }}</span></a
+                >
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <form action="#" id="facet-filter-form" class="facet-filter-form">
+        <div class="widget-facet">
+          {%- for filter in collection.filters -%}
+            <div
+              class="facet-title"
+              data-bs-target="#{{- filter.label | handleize -}}"
+              data-bs-toggle="collapse"
+              aria-expanded="true"
+              aria-controls="{{- filter.label | handleize -}}"
+            >
+              <span>{{ filter.label }}</span>
+              <span class="icon icon-arrow-up"></span>
+            </div>
+
+            {%- case filter.type -%}
+              {%- when 'boolean' -%}
+              {%- when 'list' -%}
+                <div id="{{- filter.label | handleize -}}" class="collapse show">
+                  {% unless filter.label == 'Color' %}
+                    <ul class="tf-filter-group current-scrollbar mb_36">
+                      {%- for filter_value in filter.values -%}
+                        <li class="list-item d-flex gap-12 align-items-center">
+                          <input
+                            type="checkbox"
+                            class="tf-check"
+                            name="{{ filter_value.param_name }}"
+                            value="{{ filter_value.value }}"
+                            id="Filter-{{ filter.param_name }}-{{ forloop.index }}"
+                            {% if filter_value.active -%}
+                              checked
+                            {%- endif %}
+                            {% if filter_value.count == 0 and filter_value.active == false -%}
+                              disabled
+                            {%- endif %}
+                          >
+                          <label for="Filter-{{ filter.param_name }}-{{ forloop.index }}" class="label">
+                            {{ filter_value.label }} ({{ filter_value.count }})
+                          </label>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% else %}
+                    <ul class="color-swatch-list mb_36 color-swatch-checkbox">
+                      {%- for filter_value in filter.values -%}
+                        <li class="align-items-center color-swatch" data-color="{{ filter_value.label | handleize }}">
+                          <span class="tooltip">{{ filter_value.label }}</span>
+                          <input
+                            type="checkbox"
+                            class="hidden-checkbox"
+                            name="{{ filter_value.param_name }}"
+                            value="{{ filter_value.value }}"
+                            id="Filter-{{ filter.param_name }}-{{ forloop.index }}"
+                            {% if filter_value.active -%}
+                              checked
+                            {%- endif %}
+                            {% if filter_value.count == 0 and filter_value.active == false -%}
+                              disabled
+                            {%- endif %}
+                          >
+                          <label
+                            for="Filter-{{ filter.param_name }}-{{ forloop.index }}"
+                            class="swatch-value bg-color-{{ filter_value.label | handleize }} bg_{{ filter_value.label | handleize }}"
+                          >
+                          </label>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% endunless %}
+                </div>
+
+              {%- when 'price_range' -%}
+                <div id="price" class="collapse show">
+                  <div class="widget-price filter-price">
+                    <div
+                      class="price-val-range"
+                      id="price-value-range"
+                      data-min="0"
+                      data-max="{{ filter.range_max | money_without_currency | replace: ',', '' | default: 500 }}"
+                    ></div>
+
+                    <div style="display: none;">
+                      <input
+                        class="price-filter-input"
+                        type="number"
+                        name="{{ filter.min_value.param_name }}"
+                        id="min_price"
+                        value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
+                      >
+                      <input
+                        class="price-filter-input"
+                        type="number"
+                        name="{{ filter.max_value.param_name }}"
+                        id="max_price"
+                        value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
+                      >
+                    </div>
+
+                    <div class="box-title-price">
+                      <span class="title-price">Price :</span>
+                      <div class="caption-price">
+                        <div class="price-val" id="price-min-value" data-currency="$">
+                          {{ filter.min_value.value | money_without_currency | replace: ',', '' | default: 0 }}
+                        </div>
+                        <span>-</span>
+                        <div class="price-val" id="price-max-value" data-currency="$">
+                          {{
+                            filter.max_value.value
+                            | money_without_currency
+                            | replace: ',', ''
+                            | default: filter.range_max
+                            | money_without_currency
+                            | replace: ',', ''
+                          }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            {% endcase %}
+          {% endfor %}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

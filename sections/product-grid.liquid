@@ -1,0 +1,217 @@
+{{ 'card-product-component.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+  .hidden-checkbox {
+    width: 0;
+    height: 0;
+  }
+  .color-swatch-list {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    flex-direction: row;
+  }
+  .widget-facet .list-item {
+  }
+  .color-swatch-checkbox .color-swatch {
+    width: 26px;
+    height: 26px;
+    padding: 3px;
+    border: solid 1px rgb(238, 238, 238);
+    background-color: transparent;
+    -webkit-transition: all 0.4s ease-in-out;
+    -moz-transition: all 0.4s ease-in-out;
+    -ms-transition: all 0.4s ease-in-out;
+    -o-transition: all 0.4s ease-in-out;
+    transition: all 0.4s ease-in-out;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .color-swatch-checkbox input[type='checkbox']:checked + label.swatch-value {
+    border-color: #ffffff;
+  }
+  .color-swatch-checkbox .swatch-value {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    -webkit-transition: all 0.4s ease-in-out;
+    -moz-transition: all 0.4s ease-in-out;
+    -ms-transition: all 0.4s ease-in-out;
+    -o-transition: all 0.4s ease-in-out;
+    transition: all 0.4s ease-in-out;
+  }
+  .color-swatch-checkbox .color-swatch:hover .tooltip {
+    opacity: 0.9;
+    visibility: visible;
+  }
+{% endstyle %}
+
+<script src="{{ 'nouislider.min.js' | asset_url }}" defer></script>
+<script src="{{ 'shop.js' | asset_url }}" defer></script>
+<script src="{{ 'quick-view.js' | asset_url }}" defer></script>
+<script src="{{ 'variant-picker.js' | asset_url }}" defer></script>
+<script src="{{ 'product-form.js' | asset_url }}" defer></script>
+<script src="{{ 'filter.js' | asset_url }}" defer></script>
+
+<!-- page-title -->
+<div class="tf-page-title">
+  <div class="container-full">
+    <div class="heading text-center">{{ collection.title }}</div>
+    {% if collection.description != blank %}
+      <p class="text-center text-2 text_black-2 mt_5">{{ collection.title }}</p>
+    {% endif %}
+  </div>
+</div>
+<!-- /page-title -->
+
+<!-- Section Product -->
+<section class="flat-spacing-2">
+  <div class="container">
+    <div class="tf-shop-control grid-3 align-items-center" data-section-id="{{ section.id }}">
+      <div class="tf-control-filter">
+        <a
+          href="#filterShop"
+          data-bs-toggle="offcanvas"
+          aria-controls="offcanvasLeft"
+          class="tf-btn-filter"
+          ><span class="icon icon-filter"></span
+          ><span
+            class="text"
+            >Filter</span
+          ></a
+        >
+      </div>
+      <ul class="tf-control-layout d-flex justify-content-center">
+        <li class="tf-view-layout-switch sw-layout-list list-layout" data-value-layout="list">
+          <div class="item"><span class="icon icon-list"></span></div>
+        </li>
+        <li class="tf-view-layout-switch sw-layout-2" data-value-layout="tf-col-2">
+          <div class="item"><span class="icon icon-grid-2"></span></div>
+        </li>
+        <li class="tf-view-layout-switch sw-layout-3" data-value-layout="tf-col-3">
+          <div class="item"><span class="icon icon-grid-3"></span></div>
+        </li>
+        <li class="tf-view-layout-switch sw-layout-4 active" data-value-layout="tf-col-4">
+          <div class="item"><span class="icon icon-grid-4"></span></div>
+        </li>
+        <li class="tf-view-layout-switch sw-layout-5" data-value-layout="tf-col-5">
+          <div class="item"><span class="icon icon-grid-5"></span></div>
+        </li>
+        <li class="tf-view-layout-switch sw-layout-6" data-value-layout="tf-col-6">
+          <div class="item"><span class="icon icon-grid-6"></span></div>
+        </li>
+      </ul>
+      <div class="tf-control-sorting d-flex justify-content-end">
+        {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+        <select class="tf-select" id="sort-by">
+          {% for option in collection.sort_options %}
+            <option
+              value="{{ option.value }}"
+              {% if option.value == sort_by %}
+                selected="selected"
+              {% endif %}
+            >
+              {{ option.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="wrapper-control-shop">
+        <div class="meta-filter-shop">
+            {% assign has_active_filters = false %}
+            {% for filter in collection.filters %}
+                {% if filter.active_values.size > 0 %}
+                    {% assign has_active_filters = true %}
+                {% endif %}
+                {% if filter.type == 'price_range' %}
+                    {% if filter.min_value.value != null or filter.max_value.value != null %}
+                        {%  unless filter.min_value.value == 0 and filter.max_value.value == filter.range_max %}
+                            {% assign has_active_filters = true %}
+                        {% endunless %}
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+            <div id="product-count-grid" class="count-text" style="{% if has_active_filters %}display: inline-flex;{% else %}display:none;{% endif %}">
+                <span class="count">{{ collection.products_count }}</span> Products Found
+            </div>
+            <div id="applied-filters">
+                {% for filter in collection.filters %}
+                    {% for value in filter.active_values %}
+                        <a href="{{ value.url_to_remove }}" class="filter-tag remove-filter">
+                            {{ value.label }}
+                            <i class="remove-tag icon icon-close"></i>
+                        </a>
+                    {% endfor %}
+                    {% if filter.type == 'price_range' %}
+                        {% if filter.min_value.value != null or filter.max_value.value != null %}
+                            {%  unless filter.min_value.value == 0 and filter.max_value.value == filter.range_max %}
+                                {% if filter.min_value.value > 0 or filter.max_value.value < filter.range_max %}
+                                    <a href="{{ filter.url_to_remove }}" class="filter-tag remove-filter">
+                                        {% if filter.min_value.value %}
+                                            {{ filter.min_value.value |  money_without_trailing_zeros }}
+                                        {% else %}
+                                            {{ 0 | money_without_trailing_zeros }}
+                                        {% endif %}
+                                        -
+                                        {% if filter.max_value.value %}
+                                            {{ filter.max_value.value |  money_without_trailing_zeros }}
+                                        {% else %}
+                                            {{ filter.range_max |  money_without_trailing_zeros }}
+                                        {% endif %}
+                                        <i class="remove-tag icon icon-close"></i>
+                                    </a>
+                                {% endif %}
+                            {% endunless %}
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <a href="{{ collection.url  }}" 
+                id="remove-all"
+                class="remove-all-filters remove-filter"
+                style="{% if has_active_filters %}display: inline-flex;{% else %}display:none;{% endif %}"
+                >Remove all <i class="icon icon-close"></i>
+                </a>
+        </div>
+      {% paginate collection.products by 12 %}
+        <div class="tf-grid-layout wrapper-shop tf-col-4" id="gridLayout">
+          <!-- card product 1 -->
+          {% for product in collection.products %}
+            {% render 'card-product', product: product %}
+          {% endfor %}
+        </div>
+        <div id="product-pagination">
+          {% render 'paginate', paginate: paginate %}
+        </div>
+      {% endpaginate %}
+    </div>
+  </div>
+</section>
+<!-- /Section Product -->
+<!-- Filter -->
+
+{% render 'collection-filter', collection: collection %}
+<!-- End Filter -->
+
+{% render 'quick-view-modal', section: section %}
+
+{% schema %}
+{
+  "name": "Product Grid",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [],
+  "presets": [
+    {
+      "name": "Product Grid"
+    }
+  ]
+}
+{% endschema %}

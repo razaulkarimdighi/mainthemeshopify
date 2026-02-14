@@ -1,0 +1,63 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Footer group",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer-menu",
+      "blocks": {
+        "store_info": {
+          "type": "store_info",
+          "settings": {
+            "branding": "logo",
+            "title": "",
+            "address": "<ul><li><p>Address: 1234 Fashion Street, Suite 567, <br> New York, NY 10001</p></li><li><p>Email: <a href=\"#\">info@fashionshop.com</a></p></li><li><p>Phone: <a href=\"#\">(212) 555-1234</a></p></li></ul>",
+            "show_social_media": true
+          }
+        },
+        "menu_list": {
+          "type": "menu_list",
+          "settings": {
+            "heading": "Help",
+            "footer_menu": "help"
+          }
+        },
+        "menu_list-1": {
+          "type": "menu_list",
+          "settings": {
+            "heading": "About us",
+            "footer_menu": "about-us"
+          }
+        },
+        "signup": {
+          "type": "signup",
+          "settings": {
+            "heading": "Sign Up for Email",
+            "text": "Sign up to get first dibs on new arrivals, sales, exclusive content, events and more!"
+          }
+        }
+      },
+      "block_order": [
+        "store_info",
+        "menu_list",
+        "menu_list-1",
+        "signup"
+      ],
+      "settings": {
+        "copywrite": "&copy; {{ 'now' | date: '%Y' }}, {{ shop.name |  link_to: routes.root_url }}",
+        "show_payment_icons": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

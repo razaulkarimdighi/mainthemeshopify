@@ -1,0 +1,64 @@
+ <!-- page-title -->
+<div class="tf-page-title">
+    <div class="container-full">
+        <div class="row">
+            <div class="col-12">
+                <div class="heading text-center">Blog</div>
+                <ul class="breadcrumbs d-flex align-items-center justify-content-center">
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+                    <li>
+                        <i class="icon-arrow-right"></i>
+                    </li>
+                    <li>
+                        Fashion
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /page-title -->
+
+<!-- blog-grid-main -->
+<div class="blog-grid-main">
+    <div class="container">
+        {% paginate blog.articles by 6 %}
+        <div class="row">
+            {% for article in blog.articles %}
+            <div class="col-xl-4 col-md-6 col-12">
+                <div class="blog-article-item">
+                    <div class="article-thumb">
+                        <a href="{{ article.url }}">
+                            {% if article.image %}
+                                {{ article.image |  image_url: width: 700, height: 600 |  image_tag: sizes: '300,400,500,600,700', class:'lazyload', alt: article.title}}
+                            {% else %}
+                            {{ 'image' |  placeholder_svg_tag }}
+                            {% endif %}
+                        </a>
+                        <div class="article-label">
+                            {% for tag in article.tags %}
+                            <a href="{{ '/blogs/news/tagged/' |  append: tag |  handleize}}"
+                                class="tf-btn btn-sm radius-3 btn-fill animate-hover-btn">{{ tag }}</a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <div class="article-title">
+                            <a href="{{ article.url }}" class="">{{ article.title }}</a>
+                        </div>
+                        <div class="article-btn">
+                            <a href="{{ article.url }}" class="btn-line fw-6">Read more<i
+                                    class="icon icon-arrow1-top-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+            {% render 'paginate', paginate %}
+        {% endpaginate %}
+    </div>
+</div>
+<!-- /blog-grid-main -->

@@ -1,0 +1,388 @@
+<!-- page-title -->
+<div class="tf-page-title">
+  <div class="container-full">
+    <div class="heading text-center">Address</div>
+  </div>
+</div>
+<!-- /page-title -->
+
+<!-- page-cart -->
+<section class="flat-spacing-11">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-3">
+        <div class="wrap-sidebar-account">
+          <ul class="my-account-nav">
+            <li><a href="{{ routes.account_url }}" class="my-account-nav-item">Orders</a></li>
+            <li><a href="{{ routes.account_addresses_url }}" class="my-account-nav-item">Address</a></li>
+            <li><a href="{{ routes.account_logout_url }}" class="my-account-nav-item">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-9">
+        <div class="my-account-content account-address" data-customer-addresses>
+          <div class="text-center widget-inner-address" data-address>
+            <button class="tf-btn btn-fill animate-hover-btn btn-address mb_20">Add a new address</button>
+            {%- form 'customer_address',
+              customer.new_address,
+              id: 'formnewAddress',
+              class: 'show-form-address wd-form-address'
+            -%}
+              <div class="title">Add a new address</div>
+              <div class="box-field grid-2-lg">
+                <div class="tf-field style-1">
+                  <input
+                    class="tf-field-input tf-input"
+                    placeholder=" "
+                    type="text"
+                    id="firstname"
+                    name="address[first_name]"
+                  >
+                  <label class="tf-field-label fw-4 text_black-2" for="firstname">First name</label>
+                </div>
+                <div class="tf-field style-1">
+                  <input
+                    class="tf-field-input tf-input"
+                    placeholder=" "
+                    type="text"
+                    id="lastname"
+                    name="address[last_name]"
+                  >
+                  <label class="tf-field-label fw-4 text_black-2" for="lastname">Last name</label>
+                </div>
+              </div>
+              <div class="box-field">
+                <div class="tf-field style-1">
+                  <input
+                    class="tf-field-input tf-input"
+                    placeholder=" "
+                    type="text"
+                    id="company"
+                    name="address[company]"
+                  >
+                  <label
+                    class="tf-field-label fw-4 text_black-2"
+                    for="company"
+                    >Company</label
+                  >
+                </div>
+              </div>
+              <div class="box-field">
+                <div class="tf-field style-1">
+                  <input
+                    class="tf-field-input tf-input"
+                    placeholder=" "
+                    type="text"
+                    id="address"
+                    name="address[address1]"
+                  >
+                  <label
+                    class="tf-field-label fw-4 text_black-2"
+                    for="address"
+                    >Address</label
+                  >
+                </div>
+              </div>
+              <div class="box-field">
+                <div class="tf-field style-1">
+                  <input
+                    class="tf-field-input tf-input"
+                    placeholder=" "
+                    type="text"
+                    id="city"
+                    name="address[city]"
+                    value="{{ form.city }}"
+                  >
+                  <label class="tf-field-label fw-4 text_black-2" for="city">City</label>
+                </div>
+              </div>
+              <div class="box-field">
+                <label
+                  for="country"
+                  class="mb_10 fw-4 text-start d-block text_black-2 "
+                  >Country/Region</label
+                >
+                <div class="select-custom">
+                  <select
+                    class="tf-select w-100"
+                    id="AddressCountryNew"
+                    name="address[country]"
+                    data-default="{{ form.country }}"
+                  >
+                    {{ all_country_option_tags }}
+                  </select>
+                </div>
+              </div>
+              <div class="box-field" id="AddressProvinceContainerNew" style="display: none">
+                <label for="AddressProvinceNew" class="mb_10 fw-4 text-start d-block text_black-2"
+                  >Select province</label
+                >
+                <div class="select">
+                  <select
+                    class="tf-select w-100"
+                    id="AddressProvinceNew"
+                    name="address[province]"
+                    data-default="{{ form.province }}"
+                    autocomplete="address-level1"
+                  ></select>
+                </div>
+              </div>
+              <div class="box-field">
+                <div class="tf-field style-1">
+                  <input
+                    class="tf-field-input tf-input"
+                    placeholder=" "
+                    type="text"
+                    id="AddressZipNew"
+                    name="address[zip]"
+                    value="{{ form.zip }}"
+                  >
+                  <label
+                    class="tf-field-label fw-4 text_black-2"
+                    for="AddressZipNew"
+                    >Postal/ZIP code</label
+                  >
+                </div>
+              </div>
+              <div class="box-field">
+                <div class="tf-field style-1">
+                  <input
+                    class="tf-field-input tf-input"
+                    placeholder=" "
+                    type="text"
+                    id="phone"
+                    name="address[phone]"
+                    value="{{ form.phone }}"
+                  >
+                  <label class="tf-field-label fw-4 text_black-2" for="phone">Phone</label>
+                </div>
+              </div>
+              <div class="box-field text-start">
+                <div class="box-checkbox fieldset-radio d-flex align-items-center gap-8">
+                  {{ form.set_as_default_checkbox }}
+                  <label for="address_default_address_new" class="text_black-2 fw-4">Set as default address</label>
+                </div>
+              </div>
+              <div class="d-flex align-items-center justify-content-center gap-20">
+                <button type="submit" class="tf-btn btn-fill animate-hover-btn">Add address</button>
+                <span class="tf-btn btn-fill animate-hover-btn btn-hide-address">Cancel</span>
+              </div>
+            {% endform %}
+            <div class="list-account-address">
+              {%- for address in customer.addresses -%}
+                <div class="account-address-item">
+                  {%- if address == customer.default_address -%}
+                    <h6 class="mb_20">Default</h6>
+                  {%- endif -%}
+                  {{ address | format_address }}
+                  <div class="d-flex gap-10 justify-content-center mt_4">
+                    <button
+                      class="tf-btn btn-fill animate-hover-btn justify-content-center btn-edit-address"
+                      id="EditFormButton_{{ address.id }}"
+                      data-address-id="{{ address.id }}"
+                    >
+                      <span>Edit</span>
+                    </button>
+                    <form action="/account/addresses/{{ address.id }}" method="post">
+                      <input type="hidden" name="_method" value="delete">
+                      <button type="submit" class="tf-btn btn-outline animate-hover-btn justify-content-center">
+                        <span>Delete</span>
+                      </button>
+                    </form>
+                  </div>
+                  {%- form 'customer_address',
+                    address,
+                    class: 'edit-form-address wd-form-address',
+                    id: 'formeditAddress_{{ address.id }}'
+                  -%}
+                    <div class="title">Edit address</div>
+                    <div class="box-field grid-2-lg">
+                      <div class="tf-field style-1">
+                        <input
+                          class="tf-field-input tf-input"
+                          placeholder=" "
+                          type="text"
+                          id="firstnameEdit_{{ form.id }}"
+                          name="address[first_name]"
+                          value="{{ form.first_name }}"
+                        >
+                        <label
+                          class="tf-field-label fw-4 text_black-2"
+                          for="firstnameEdit_{{ form.id }}"
+                          >First name</label
+                        >
+                      </div>
+                      <div class="tf-field style-1">
+                        <input
+                          class="tf-field-input tf-input"
+                          placeholder=" "
+                          type="text"
+                          id="lastnameEdit_{{ form.id }}"
+                          name="address[last_name]"
+                          value="{{ form.last_name }}"
+                        >
+                        <label
+                          class="tf-field-label fw-4 text_black-2"
+                          for="lastnameEdit_{{ form.id }}"
+                          >Last name</label
+                        >
+                      </div>
+                    </div>
+                    <div class="box-field">
+                      <div class="tf-field style-1">
+                        <input
+                          class="tf-field-input tf-input"
+                          placeholder=" "
+                          type="text"
+                          id="companyEdit_{{ form.id }}"
+                          name="address[company]"
+                          value="{{ form.company }}"
+                        >
+                        <label
+                          class="tf-field-label fw-4 text_black-2"
+                          for="companyEdit_{{ form.id }}"
+                          >Company</label
+                        >
+                      </div>
+                    </div>
+                    <div class="box-field">
+                      <div class="tf-field style-1">
+                        <input
+                          class="tf-field-input tf-input"
+                          placeholder=" "
+                          type="text"
+                          id="addressEdit_{{ form.id }}"
+                          name="address[address1]"
+                          value="{{ form.address1 }}"
+                        >
+                        <label
+                          class="tf-field-label fw-4 text_black-2"
+                          for="addressEdit_{{ form.id }}"
+                          >Address</label
+                        >
+                      </div>
+                    </div>
+                    <div class="box-field">
+                      <div class="tf-field style-1">
+                        <input
+                          class="tf-field-input tf-input"
+                          placeholder=" "
+                          type="text"
+                          id="cityEdit_{{ form.id }}"
+                          name="address[city]"
+                          value="{{ form.city }}"
+                        >
+                        <label
+                          class="tf-field-label fw-4 text_black-2"
+                          for="cityEdit_{{ form.id }}"
+                          >City</label
+                        >
+                      </div>
+                    </div>
+                    <div class="box-field">
+                      <label
+                        for="AddressCountry_{{ form.id }}"
+                        class="mb_10 fw-4 text-start d-block text_black-2"
+                        >Country/Region</label
+                      >
+                      <div class="select-custom">
+                        <select
+                          class="tf-select w-100"
+                          id="AddressCountry_{{ form.id }}"
+                          name="address[country]"
+                          data-address-country-select
+                          data-default="{{ form.country }}"
+                          data-form-id="{{ form.id }}"
+                          autocomplete="country"
+                        >
+                          {{ all_country_option_tags }}
+                        </select>
+                      </div>
+                    </div>
+                    <div class="box-field" id="AddressProvinceContainer_{{ form.id }}" style="display:none;">
+                      <label for="AddressProvince_{{ form.id }}" class="mb_10 fw-4 text-start d-block text_black-2">
+                        {{ 'customer.addresses.province' | t }}
+                      </label>
+                      <div class="select">
+                        <select
+                          class="tf-select w-100"
+                          id="AddressProvince_{{ form.id }}"
+                          name="address[province]"
+                          data-default="{{ form.province }}"
+                          autocomplete="address-level1"
+                        ></select>
+                        <span class="svg-wrapper">
+                          {{- 'icon-caret.svg' | inline_asset_content -}}
+                        </span>
+                      </div>
+                    </div>
+                    <div class="box-field">
+                      <div class="tf-field style-1">
+                        <input
+                          class="tf-field-input tf-input"
+                          placeholder=" "
+                          type="text"
+                          id="AddressZipNew"
+                          name="address[zip]"
+                          value="{{ form.zip }}"
+                        >
+                        <label
+                          class="tf-field-label fw-4 text_black-2"
+                          for="AddressZipNew"
+                          >Postal/ZIP code</label
+                        >
+                      </div>
+                    </div>
+                    <div class="box-field">
+                      <div class="tf-field style-1">
+                        <input
+                          class="tf-field-input tf-input"
+                          placeholder=" "
+                          type="text"
+                          id="phone"
+                          name="address[phone]"
+                          value="{{ form.phone }}"
+                        >
+                        <label
+                          class="tf-field-label fw-4 text_black-2"
+                          for="phone"
+                          >Phone</label
+                        >
+                      </div>
+                    </div>
+                    <div class="box-field text-start">
+                      <div
+                        class="box-checkbox fieldset-radio d-flex align-items-center gap-8"
+                      >
+                        {{ form.set_as_default_checkbox }}
+                        <label for="address_default_address_{{ form.id }}" class="text_black-2 fw-4"
+                          >Set as default Address</label
+                        >
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-center gap-20">
+                      <button type="submit" class="tf-btn btn-fill animate-hover-btn">Update address</button>
+                      <span
+                        class="tf-btn btn-fill animate-hover-btn btn-hide-edit-address"
+                        >Cancel</span
+                      >
+                    </div>
+                  {% endform %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- page-cart -->
+
+<div class="btn-sidebar-account">
+  <button data-bs-toggle="offcanvas" data-bs-target="#mbAccount" aria-controls="offcanvas">
+    <i
+      class="icon icon-sidebar-2"
+    ></i>
+  </button>
+</div>

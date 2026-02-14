@@ -1,0 +1,215 @@
+<!-- page-title -->
+<div class="tf-page-title">
+    <div class="container-full">
+        <div class="heading text-center">My Orders</div>
+    </div>
+</div>
+<!-- /page-title -->
+
+<!-- page-cart -->
+<section class="flat-spacing-11">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="wrap-sidebar-account">
+                    <ul class="my-account-nav">
+                        <li><a href="{{ routes.account_url }}" class="my-account-nav-item">Orders</a></li>
+                        <li><a href="{{ routes.account_addresses_url }}" class="my-account-nav-item">Address</a></li>
+                        <li><a href="{{ routes.account_logout_url }}" class="my-account-nav-item">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="wd-form-order">
+                    <div class="order-head">
+                        {% if settings.logo %}
+                        <figure class="img-product">
+                           {{ settings.logo | image_url: width: 100 |  image_tag }} 
+                        </figure>
+                        {% endif %}
+                        <div class="content">
+                            <div class="badge">{{ order.fulfillment_status_label }}</div>
+                            <h6 class="mt-8 fw-5">Order {{ order.name }}</h6>
+                        </div>
+                    </div>
+                    <div class="tf-grid-layout md-col-2 gap-15">
+                        <div class="item">
+                            <div class="text-2 text_black-2">Order ID</div>
+                            <div class="text-2 mt_4 fw-6"><a href="{{ order.customer_order_url }}">{{ order.name }}</a></div>
+                        </div>
+                        <div class="item">
+                            <div class="text-2 text_black-2">Order status</div>
+                            <div class="text-2 mt_4 fw-6">
+                                <span>{{ order.fulfillment_status | upcase }}</span>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="text-2 text_black-2">Order date</div>
+                            <div class="text-2 mt_4 fw-6">{{ order.created_at |  time_tag: format: 'date_at_time' }}</div>
+                        </div>
+                        <div class="item">
+                            <div class="text-2 text_black-2">Address</div>
+                            <div class="text-2 mt_4">
+                                <p class="fw-6">Billing:</p>
+                                <address>{{ order.billing_address | format_address }}</address>
+                                <p class="fw-6">Shipping:</p>
+                                <address>{{ order.shipping_address | format_address }}</address>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="widget-tabs style-has-border widget-order-tab">
+                        <ul class="widget-menu-tab">
+                            <li class="item-title active">
+                                <span class="inner">Item Details</span>
+                            </li>
+                            <li class="item-title">                                
+                                <span class="inner">Order History</span>
+                            </li>
+                            <li class="item-title">
+                                <span class="inner">Courier</span>
+                            </li>
+                            <li class="item-title">
+                                <span class="inner">Receiver</span>
+                            </li>
+                        </ul>
+                        <div class="widget-content-tab">
+                            <div class="widget-content-inner active">
+                            {% for line_item in order.line_items %}
+                                <div class="order-head">
+                                    <figure class="img-product">
+                                        {% if line_item.product.featured_image %}
+                                            {{ line_item.product.featured_image |  image_url: width: 200, height: 200 |  image_tag: sizes:'100,200', alt: product.title}}
+                                        {% endif %}
+                                    </figure>
+                                    <div class="content">
+                                        <div class="text-2 fw-6">{{ line_item.title }}</div>
+                                        <div class="mt_4"><span class="fw-6">Price :</span> {{ line_item.line_price | money }} x {{ line_item.quantity }}</div>
+                                        {%- if line_item.fulfillment -%}
+                                        <div class="mt_4 fulfillment">
+                                            {%- assign created_at = line_item.fulfillment.created_at | time_tag: format: 'date' -%}
+                                            <span> Fulfiled at: {{  created_at }}</span>
+                                            <br>
+                                            {%- if line_item.fulfillment.tracking_url -%}
+                                                <a href="{{ line_item.fulfillment.tracking_url }}">
+                                                Track Shipment
+                                                </a> |
+                                            {%- endif -%}
+                                            <span>
+                                                {{ line_item.fulfillment.tracking_company }}
+                                                {%- if line_item.fulfillment.tracking_number -%}
+                                                #{{ line_item.fulfillment.tracking_number }}
+                                                {%- endif -%}
+                                            </span>
+                                        </div>
+                                        {%- endif -%}
+                                    </div>
+                                </div>
+                                {% endfor %}
+                                <ul>
+                                    <li class="d-flex justify-content-between text-2">
+                                        <span>Total Price</span>
+                                        <span class="fw-6">{{ order.subtotal_price | money }}</span>
+                                    </li>
+                                    <li class="d-flex justify-content-between text-2 mt_4 pb_8">
+                                        <span>Shipping</span>
+                                        <span class="fw-6">{{ order.shipping_price | money }}</span>
+                                    </li>
+                                    {% if order.discount_applications.size > 0 %}
+                                    <li class="d-flex justify-content-between text-2 mt_4 pb_8 line">
+                                        <span>Total Discounts</span>
+                                        <span class="fw-6">{{ order.total_discounts | money }}</span>
+                                    </li>
+                                    {% endif %}
+                                    {% for tax in order.tax_lines %}
+                                    <li class="d-flex justify-content-between text-2 mt_4 pb_8 line">
+                                        <span>Tax ({{ tax.title |  append: ' ' }}{{ tax.rate_percentage |  append: '%' }})</span>
+                                        <span class="fw-6">{{ tax.price | money }}</span>
+                                    </li>
+                                    {% endfor %}
+                                    <li class="d-flex justify-content-between text-2 mt_8">
+                                        <span>Order Total</span>
+                                        <span class="fw-6">{{ order.total_net_amount | money }}</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="widget-content-inner">
+                                <div class="widget-timeline">
+                                    <ul class="timeline">
+                                        <li>
+                                            <div class="timeline-badge success"></div>
+                                            <div class="timeline-box">
+                                                <a class="timeline-panel" href="#">
+                                                    <div class="text-2 fw-6">Product Shipped</div>
+                                                    <span>10/07/2024 4:30pm</span>
+                                                </a>
+                                                <p><strong>Courier Service : </strong>FedEx World Service Center
+                                                </p>
+                                                <p><strong>Estimated Delivery Date : </strong>12/07/2024</p>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="timeline-badge success"></div>
+                                            <div class="timeline-box">
+                                                <a class="timeline-panel" href="#">
+                                                    <div class="text-2 fw-6">Product Shipped</div>
+                                                    <span>10/07/2024 4:30pm</span>
+                                                </a>
+                                                <p><strong>Tracking Number : </strong>2307-3215-6759</p>
+                                                <p><strong>Warehouse : </strong>T-Shirt 10b</p>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="timeline-badge"></div>
+                                            <div class="timeline-box">
+                                                <a class="timeline-panel" href="#">
+                                                    <div class="text-2 fw-6">Product Packaging</div>
+                                                    <span>12/07/2024 4:34pm</span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="timeline-badge"></div>
+                                            <div class="timeline-box">
+                                                <a class="timeline-panel" href="#">
+                                                    <div class="text-2 fw-6">Order Placed</div>
+                                                    <span>11/07/2024 2:36pm</span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="widget-content-inner">
+                                <p>Our courier service is dedicated to providing fast, reliable, and secure
+                                    delivery solutions tailored to meet your needs. Whether you're sending
+                                    documents, parcels, or larger shipments, our team ensures that your items
+                                    are handled with the utmost care and delivered on time. With a commitment to
+                                    customer satisfaction, real-time tracking, and a wide network of routes, we
+                                    make it easy for you to send and receive packages both locally and
+                                    internationally. Choose our service for a seamless and efficient delivery
+                                    experience.</p>
+                            </div>
+                            <div class="widget-content-inner">
+                                <p class="text-2 text_success">Thank you Your order has been received</p>
+                                <ul class="mt_20">
+                                    <li>Order Number : <span class="fw-7">#17493</span></li>
+                                    <li>Date : <span class="fw-7"> 17/07/2024, 02:34pm</span></li>
+                                    <li>Total : <span class="fw-7">$18.95</span></li>
+                                    <li>Payment Methods : <span class="fw-7">Cash on Delivery</span></li>
+
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- page-cart -->
+
+<div class="btn-sidebar-account">
+    <button data-bs-toggle="offcanvas" data-bs-target="#mbAccount" aria-controls="offcanvas"><i
+            class="icon icon-sidebar-2"></i></button>
+</div>

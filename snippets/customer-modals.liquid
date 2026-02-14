@@ -1,0 +1,160 @@
+<!-- modal login -->
+<script src="{{ 'customer.js' | asset_url }}" defer></script>
+<div class="modal modalCentered fade form-sign-in modal-part-content" id="login">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="header">
+        <div class="demo-title">Log in</div>
+        <span class="icon-close icon-close-popup" data-bs-dismiss="modal"></span>
+      </div>
+      <div class="tf-login-form">
+        {% form 'customer_login', id: 'login-form', class: 'has-ajax-submit' %}
+          <div class="form-messages"></div>
+          <div class="tf-field style-1">
+            <input class="tf-field-input tf-input" id="user_email" placeholder=" " type="email" name="customer[email]" required>
+            <label class="tf-field-label" for="user_email">Email *</label>
+          </div>
+          <div class="tf-field style-1">
+            <input
+              class="tf-field-input tf-input"
+              id="user_password"
+              placeholder=" "
+              type="password"
+              name="customer[password]"
+              required
+            >
+            <label class="tf-field-label" for="user_password">Password *</label>
+          </div>
+          <div>
+            <a href="#forgotPassword" data-bs-toggle="modal" class="btn-link link">Forgot your password?</a>
+          </div>
+          <div class="bottom">
+            <div class="w-100">
+              <button
+                type="submit"
+                class="tf-btn btn-fill animate-hover-btn radius-3 w-100 justify-content-center"
+              >
+                <span>Log in</span>
+              </button>
+            </div>
+            <div class="w-100">
+              <a href="#register" data-bs-toggle="modal" class="btn-link fw-6 w-100 link">
+                New customer? Create your account
+                <i class="icon icon-arrow1-top-left"></i>
+              </a>
+            </div>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal modalCentered fade form-sign-in modal-part-content" id="forgotPassword">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="header">
+        <div class="demo-title">Reset your password</div>
+        <span class="icon-close icon-close-popup" data-bs-dismiss="modal"></span>
+      </div>
+      <div class="tf-login-form">
+        {% form 'recover_customer_password', id: 'recover-form', class: 'has-ajax-submit' %}
+          <div class="form-messages"></div>
+          <div>
+            <p>
+              Sign up for early Sale access plus tailored new arrivals, trends and promotions. To opt out, click
+              unsubscribe in our emails
+            </p>
+          </div>
+          <div class="tf-field style-1">
+            <input class="tf-field-input tf-input" id="recover_email" placeholder=" " type="email" name="email" required>
+            <label class="tf-field-label" for="recover_email">Email *</label>
+          </div>
+          <div>
+            <a href="#login" data-bs-toggle="modal" class="btn-link link">Cancel</a>
+          </div>
+          <div class="bottom">
+            <div class="w-100">
+              <button
+                type="submit"
+                class="tf-btn btn-fill animate-hover-btn radius-3 w-100 justify-content-center"
+              >
+                <span>Reset password</span>
+              </button>
+            </div>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal modalCentered fade form-sign-in modal-part-content" id="register">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="header">
+        <div class="demo-title">Register</div>
+        <span class="icon-close icon-close-popup" data-bs-dismiss="modal"></span>
+      </div>
+      <div class="tf-login-form">
+        {% form 'create_customer', id: 'register-form', class: 'has-ajax-submit' %}
+          <div class="form-messages"></div>
+          <div class="tf-field style-1">
+            <input
+              class="tf-field-input tf-input"
+              id="customer_reg_first_name"
+              placeholder=" "
+              type="text"
+              name="customer[first_name]"
+            >
+            <label class="tf-field-label" for="customer_reg_first_name">First name</label>
+          </div>
+          <div class="tf-field style-1">
+            <input
+              class="tf-field-input tf-input"
+              id="customer_reg_last_name"
+              placeholder=" "
+              type="text"
+              name="customer[last_name]"
+            >
+            <label class="tf-field-label" for="customer_reg_last_name">Last name</label>
+          </div>
+          <div class="tf-field style-1">
+            <input
+              class="tf-field-input tf-input"
+              id="customer_reg_email"
+              placeholder=" "
+              type="email"
+              name="customer[email]"
+              required
+            >
+            <label class="tf-field-label" for="customer_reg_email">Email *</label>
+          </div>
+          <div class="tf-field style-1">
+            <input
+              class="tf-field-input tf-input"
+              id="customer_reg_password"
+              placeholder=" "
+              type="password"
+              name="customer[password]"
+              required
+            >
+            <label class="tf-field-label" for="customer_reg_password">Password *</label>
+          </div>
+          <div class="bottom">
+            <div class="w-100">
+              <button type="submit" class="tf-btn btn-fill animate-hover-btn radius-3 w-100 justify-content-center">
+                <span>Register in</span>
+              </button>
+            </div>
+            <div class="w-100">
+              <a href="#login" data-bs-toggle="modal" class="btn-link fw-6 w-100 link">
+                Already have an account? Log in here
+                <i class="icon icon-arrow1-top-left"></i>
+              </a>
+            </div>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /modal login -->

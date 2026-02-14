@@ -1,0 +1,105 @@
+<!-- page-title -->
+<div class="tf-page-title">
+    <div class="container-full">
+        <div class="heading text-center">My Account</div>
+    </div>
+</div>
+<!-- /page-title -->
+
+<!-- page-cart -->
+<section class="flat-spacing-11">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="wrap-sidebar-account">
+                    <ul class="my-account-nav">
+                        <li><a href="{{ routes.account_url }}" class="my-account-nav-item">Orders</a></li>
+                        <li><a href="{{ routes.account_addresses_url }}" class="my-account-nav-item">Address</a></li>
+                        <li><a href="{{ routes.account_logout_url }}" class="my-account-nav-item">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="my-account-content account-dashboard">
+                    <div class="mb_60">
+                        <h5 class="fw-5 mb_20">Hello {{ customer.name }}</h5>
+                        <p>
+                            From your account dashboard you can view your <a class="text_primary"
+                                href="{{ routes.account_url }}">recent orders</a>, manage your <a
+                                class="text_primary" href="{{ routes.account_addresses_url }}">shipping and billing
+                                address</a>, and <a class="text_primary" href="#">edit your
+                                password and account details</a>.
+                        </p>
+                    </div>
+                </div>
+                <div class="my-account-content account-order">
+                    {% paginate customer.orders by 20 %}
+                    <div class="wrap-account-order">
+                        {% if customer.orders.size > 0 %}
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="fw-6">Order</th>
+                                    <th class="fw-6">Date</th>
+                                    <th class="fw-6">Status</th>
+                                    <th class="fw-6">Total</th>
+                                    <th class="fw-6">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in customer.orders %}
+                                <tr class="tf-order-item">
+                                    <td>
+                                        {{ order.name }}
+                                    </td>
+                                    <td>
+                                        {{ order.created_at |  time_tag: format: 'date' }}
+                                    </td>
+                                    <td>
+                                        {{ order.financial_status_label }}
+                                    </td>
+                                    <td>
+                                        {{ order.total_net_amount | money }} for {{ order.item_count }} {{ order.item_count |  pluralize: 'item', 'items' }}
+                                    </td>
+                                    <td>
+                                        <a href="{{ order.customer_url }}"
+                                            class="tf-btn btn-fill animate-hover-btn rounded-0 justify-content-center">
+                                            <span>View</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% else %}
+                        <div class="text-center">
+                            <p>No orders!</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                        {%  render 'paginate', paginate: paginate %}
+                    {% endpaginate %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- page-cart -->
+
+<div class="btn-sidebar-account">
+    <button data-bs-toggle="offcanvas" data-bs-target="#mbAccount" aria-controls="offcanvas"><i
+            class="icon icon-sidebar-2"></i></button>
+</div>
+
+{% schema %}
+{
+    "name": "Main account",
+    "settings": [],
+    "presets": [
+        {
+            "name": "Main account"
+        }
+    ]
+}
+
+{% endschema %}

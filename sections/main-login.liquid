@@ -1,0 +1,66 @@
+<div class="flat-spacing-10">
+    <div class="container">
+        <div class="login-wrapper form-sign-in d-flex justify-content-center">
+            <div class="w-50">
+                <div class="heading-title">
+                    <h2>Login</h2>
+                </div>
+                <div class="tf-login-form">
+                    {% form 'customer_login', id: 'login-form', class: 'has-ajax-submit' %}
+                    {% if form.errors %}
+                        <div class="form-error-message">
+                            {{ form.errors | default_errors }}
+                        </div>
+                    {% endif %}
+                    <div class="tf-field style-1">
+                        <input class="tf-field-input tf-input" id="user_email" placeholder=" " type="email" name="customer[email]" required>
+                        <label class="tf-field-label" for="user_email">Email *</label>
+                    </div>
+                    <div class="tf-field style-1">
+                        <input
+                        class="tf-field-input tf-input"
+                        id="user_password"
+                        placeholder=" "
+                        type="password"
+                        name="customer[password]"
+                        required
+                        >
+                        <label class="tf-field-label" for="user_password">Password *</label>
+                    </div>
+                    <div>
+                        <a href="{{ routes.account_recover_url }}" class="btn-link link">Forgot your password?</a>
+                    </div>
+                    <div class="bottom">
+                        <div class="w-100">
+                        <button
+                            type="submit"
+                            class="tf-btn btn-fill animate-hover-btn radius-3 w-100 justify-content-center"
+                        >
+                            <span>Log in</span>
+                        </button>
+                        </div>
+                        <div class="w-100">
+                        <a href="{{ routes.account_register_url }}" class="btn-link fw-6 w-100 link">
+                            New customer? Create your account
+                            <i class="icon icon-arrow1-top-left"></i>
+                        </a>
+                        </div>
+                    </div>
+                    {% endform %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+{
+    "name": "Customer login",
+    "settings": [],
+    "presets": [
+        {
+            "name": "Customer login"
+        }
+    ]
+}
+{% endschema %}

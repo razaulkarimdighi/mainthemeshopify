@@ -1,0 +1,81 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Aside Group",
+  "type": "aside",
+  "sections": {
+    "swatch": {
+      "type": "swatch",
+      "blocks": {
+        "swatch_jNc6K4": {
+          "type": "swatch",
+          "settings": {
+            "color_name": "Bronze",
+            "color": "#c88544"
+          }
+        },
+        "block-0": {
+          "type": "swatch",
+          "settings": {
+            "color_name": "Red",
+            "color": "#ff0000"
+          }
+        },
+        "block-1": {
+          "type": "swatch",
+          "settings": {
+            "color_name": "Blue",
+            "color": "#a8bcd4"
+          }
+        },
+        "block-2": {
+          "type": "swatch",
+          "settings": {
+            "color_name": "Black",
+            "color": "#000000"
+          }
+        },
+        "block-3": {
+          "type": "swatch",
+          "settings": {
+            "color_name": "White",
+            "color": "#f2f2f2"
+          }
+        }
+      },
+      "block_order": [
+        "swatch_jNc6K4",
+        "block-0",
+        "block-1",
+        "block-2",
+        "block-3"
+      ],
+      "settings": {}
+    },
+    "predictive-search": {
+      "type": "predictive-search",
+      "settings": {
+        "quick_title": "Quick Links",
+        "list": "main-menu",
+        "title": "Need some inspiration?",
+        "products": [
+          "the-collection-snowboard-hydrogen",
+          "the-3p-fulfilled-snowboard",
+          "the-collection-snowboard-liquid",
+          "the-collection-snowboard-oxygen"
+        ]
+      }
+    }
+  },
+  "order": [
+    "swatch",
+    "predictive-search"
+  ]
+}

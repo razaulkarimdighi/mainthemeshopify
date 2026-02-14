@@ -1,0 +1,153 @@
+<!-- canvasSearch -->
+<script src="{{ 'predictive-search.js' |  asset_url }}" defer></script>
+<div class="offcanvas offcanvas-end canvas-search" id="canvasSearch">
+    <div class="canvas-wrapper">
+        <predictive-search data-section-id="{{ section.id }}">
+            <header class="tf-search-head">
+                <div class="title fw-5">
+                    Search our site
+                    <div class="close">
+                        <span class="icon-close icon-close-popup" data-bs-dismiss="offcanvas" aria-label="Close"></span>
+                    </div>
+                </div>
+                <div class="tf-search-sticky">
+                    <form action="{{ routes.search_url }}" method="get" role="search" class="tf-mini-search-frm">
+                        <fieldset class="text">
+                            <input 
+                                type="search" 
+                                placeholder="Search" 
+                                class="" 
+                                name="q" 
+                                tabindex="0" 
+                                value="{{ search.terms }}"
+                                aria-required="true" 
+                                required="">
+                            <input type="hidden" name="options[prefix]" value="last">
+                        </fieldset>
+                        <button class="" type="submit"><i class="icon-search"></i></button>
+                    </form>
+                </div>
+            </header>
+            <div class="canvas-body p-0">
+                <div class="tf-search-content">
+                    <div class="tf-cart-hide-has-results" id="predictive-search-results">
+                        {% if predictive_search.performed %}
+                            <div class="search-results-wrpper">
+                                {% if predictive_search.resources.products.size > 0 %}
+                                <div class="tf-col-content">
+                                    <div class="tf-search-content-title fw-5">Products</div>
+                                    <div class="tf-search-hidden-inner">
+                                        {% for product in predictive_search.resources.products %}
+                                        <div class="tf-loop-item">
+                                            <div class="image">
+                                                <a href="{{ product.url }}">
+                                                    {{ product.featured_image |  image_url: width: 200, height: 200 |  image_tag: alt: product.title }}
+                                                </a>
+                                            </div>
+                                            <div class="content">
+                                                <a href="{{ product.url }}">{{ product.title }}</a>
+                                                <div class="tf-product-info-price">
+                                                    {% if  product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
+                                                    <div class="compare-at-price">{{ product.selected_or_first_available_variant.compare_at_price | money }}</div>
+                                                    {% endif %}
+                                                    <div class="price-on-sale fw-6">{{ product.selected_or_first_available_variant.price | money }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                {% else %}
+                                    <p>No items found!</p>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                        {% if section.settings.list.links.size > 0 and section.settings.quick_title != blank %}
+                        <div class="tf-col-quicklink">
+                            <div class="tf-search-content-title fw-5">{{ section.settings.quick_title }}</div>
+                            <ul class="tf-quicklink-list">
+                                {% for link in section.settings.list.links %}
+                                <li class="tf-quicklink-item">
+                                    <a href="{{ link.url }}" class="">{{ link.title }}</a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                        {% if section.settings.products.size > 0 %}
+                        <div class="tf-col-content">
+                            <div class="tf-search-content-title fw-5">{{ section.settings.title }}</div>
+                            <div class="tf-search-hidden-inner">
+                                {% for product in section.settings.products %}
+                                <div class="tf-loop-item">
+                                    <div class="image">
+                                        <a href="{{ product.url }}">
+                                            {{ product.featured_image |  image_url: width: 200, height: 200 |  image_tag: alt: product.title }}
+                                        </a>
+                                    </div>
+                                    <div class="content">
+                                        <a href="{{ product.url }}">{{ product.title }}</a>
+                                        <div class="tf-product-info-price">
+                                            {% if  product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
+                                            <div class="compare-at-price">{{ product.selected_or_first_available_variant.compare_at_price | money }}</div>
+                                            {% endif %}
+                                            <div class="price-on-sale fw-6">{{ product.selected_or_first_available_variant.price | money }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </predictive-search>
+    </div>
+</div>
+<!-- /canvasSearch -->
+
+{%  schema  %} 
+    {
+        "name": "Predictive search",
+        "enabled_on": {"groups": ["aside"]},
+        "settings": [
+            {
+                "type": "header",
+                "content": "Quick links"
+            },
+            {
+                "type": "text",
+                "id": "quick_title",
+                "label": "Title",
+                "default": "Quick Links"
+            },
+            {
+                "type": "link_list",
+                "id": "list",
+                "label": "Links"
+            },
+            {
+                "type": "header",
+                "content": "Search Inspirations"
+            },
+            {
+                "type": "text",
+                "id": "title",
+                "label": "Title",
+                "default": "Need some inspiration?"
+            },
+            {
+                "type": "product_list",
+                "id": "products",
+                "label": "Products"
+            }
+        ],
+        "presets": [
+            {
+                "name": "Search"
+            }
+        ]
+    }
+ {% endschema %}
